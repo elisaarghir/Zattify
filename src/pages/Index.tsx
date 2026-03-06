@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Activity, Zap } from 'lucide-react';
 import MetricCard from '@/components/MetricCard';
-import MetricChart from '@/components/MetricChart';
+import MetricChartSelector from '@/components/MetricChartSelector';
 import AlarmPanel from '@/components/AlarmPanel';
 import ExportMenu from '@/components/ExportMenu';
 import { generateHistoricalData, generateReading, generateAlarms, METRIC_CONFIG } from '@/lib/mockData';
