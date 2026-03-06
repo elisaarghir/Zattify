@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Activity, Zap } from 'lucide-react';
 import MetricCard from '@/components/MetricCard';
-import MetricChart from '@/components/MetricChart';
+import MetricChartSelector from '@/components/MetricChartSelector';
 import AlarmPanel from '@/components/AlarmPanel';
 import ExportMenu from '@/components/ExportMenu';
 import { generateHistoricalData, generateReading, generateAlarms, METRIC_CONFIG } from '@/lib/mockData';
@@ -80,24 +80,10 @@ const Index = () => {
           <AlarmPanel alarms={alarms} onAcknowledge={handleAcknowledge} />
         </section>
 
-        {/* Charts */}
+        {/* Chart */}
         <section>
           <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Trend Analysis</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            {metricKeys.map(key => {
-              const config = METRIC_CONFIG[key];
-              return (
-                <MetricChart
-                  key={key}
-                  data={data}
-                  metricKey={key as keyof Omit<PowerMeterReading, 'powermeter_id' | 'timestamp'>}
-                  label={config.label}
-                  unit={config.unit}
-                  color={config.color}
-                />
-              );
-            })}
-          </div>
+          <MetricChartSelector data={data} />
         </section>
       </main>
     </div>
