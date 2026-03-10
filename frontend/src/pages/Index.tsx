@@ -1,22 +1,21 @@
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import { Activity, Zap } from 'lucide-react';
 import MetricCard from '@/components/MetricCard';
 import MetricChartSelector from '@/components/MetricChartSelector';
 import AlarmPanel from '@/components/AlarmPanel';
 import ExportMenu from '@/components/ExportMenu';
 import { useMeasurements } from '@/hooks/use-measurements';
-import { METRIC_CONFIG, generateAlarms } from '@/lib/mockData';
-import type { PowerMeterReading, Alarm } from '@/lib/mockData';
+import { METRIC_CONFIG } from '@/lib/mockData';
+import type { PowerMeterReading } from '@/lib/mockData';
 
 const metricKeys = Object.keys(METRIC_CONFIG) as Array<keyof typeof METRIC_CONFIG>;
 
 const Index = () => {
-  const { data, loading, latest } = useMeasurements();
-  const [alarms, setAlarms] = useState<Alarm[]>(() => generateAlarms());
+  const { data, loading, latest, alarms, setAlarms } = useMeasurements();
 
   const handleAcknowledge = useCallback((id: string) => {
     setAlarms(prev => prev.map(a => a.id === id ? { ...a, acknowledged: true } : a));
-  }, []);
+  }, [setAlarms]);
 
   if (loading && data.length === 0) {
     return (
